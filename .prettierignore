@@ -1,0 +1,14 @@
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+
+# Miscellaneous
+/static/
+
+# Copied verbatim from the portfolio repo (my-portfolia) — kept byte-identical
+# so changes can still be diffed against it.
+/.github/
+/docs/
