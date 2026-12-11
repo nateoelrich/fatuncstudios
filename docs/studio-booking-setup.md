@@ -117,7 +117,7 @@ Cal.com sends no `X-Frame-Options` and no CSP `frame-ancestors` on these pages,
 so a plain iframe is allowed and we do not need to load their embed script.
 
 Rendering logic is in the `#book` section of
-`src/routes/fat-unc-studios/+page.svelte`: if `bookingIsLive`, show the
+`src/routes/+page.svelte`: if `bookingIsLive`, show the
 inline-iframe toggle; otherwise show the prefilled mailto fallback plus a
 "calendar link coming soon" note.
 
@@ -143,9 +143,40 @@ passed `studioInfo.contact.email`, i.e. the Workspace address.
 
 ## If we ever move off Cal.com
 
-`booking.provider` still accepts `'google'`. Google Calendar appointment
-schedules would mean one booking page on the free tier (Workspace lifts that),
-and their pages don't reliably allow iframing — so that path wants
-link-out buttons rather than the inline embed. A read-only Google Calendar
-embed (Settings → *Integrate calendar* → "Embed code") can be iframed if we
-only want to **display** availability without taking bookings through it.
+`booking.provider` still accepts `'google'`, and as of Dec 2026 that is a
+genuinely live option rather than a worse one. Two earlier claims in this doc
+were wrong and are corrected here:
+
+- **Multiple booking pages.** A personal Google account *or* Workspace
+  **Business Starter** is capped at a single booking page — but Business
+  Standard and above lift that, which is what we need for two independently
+  bookable things. Premium tiers also add email reminders, availability checks
+  across multiple calendars, appointment schedules on secondary calendars, and
+  **payments for appointments** (i.e. deposits).
+  See <https://support.google.com/calendar/answer/16287038>.
+- **Iframing.** Google *officially supports* embedding these pages. Calendar →
+  hover a booking page → **Options → Sharing options → Website embed** gives
+  either an **Inline booking page** iframe (editable width/height) or a
+  **Button with popup**. So the old "wants link-out buttons" advice was wrong.
+  See <https://support.google.com/calendar/answer/10733297>.
+
+The cost of switching is **Business Standard at $14/user/month annual**
+(verified at <https://workspace.google.com/pricing>) versus Cal.com's free tier
+— about $168/yr to drop a third-party dependency and gain deposit-taking.
+Defensible once the studio is booking real sessions; hard to justify purely to
+avoid Cal.com. Business Standard's 2 TB/user (vs Starter's 30 GB pooled) is a
+second argument, since client stems and rough mixes fill 30 GB quickly.
+
+The **Button with popup** variant is worth considering whichever provider we
+land on: the current inline iframe hard-codes `height: 620px` (720px under
+768px), which is the usual mobile pain point with embedded booking pages.
+
+A read-only Google Calendar embed (Settings → *Integrate calendar* → "Embed
+code") remains the option if we only want to **display** availability without
+taking bookings through it.
+
+Writing bookings from our own code (Calendar API + service account) is a
+different matter and still blocked by architecture, not by Workspace: the
+private key can never ship to the browser, so it needs a server-side context —
+a serverless function or an Apps Script web app. Not worth building for one
+person with two bookable things.
