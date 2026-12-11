@@ -19,9 +19,30 @@ export interface BookingOption {
 	/**
 	 * Cal.com event-type slug — the last segment of
 	 * https://cal.com/<handle>/<eventSlug>. Booking URLs are built from this
-	 * plus `booking.calHandle`.
+	 * plus `booking.calHandle`. Only used when `booking.provider` is `'cal'`.
 	 */
 	eventSlug: string;
+	/**
+	 * Full Google Calendar appointment-schedule URL for this session type, used
+	 * when `booking.provider` is `'google'`.
+	 *
+	 * Unlike Cal.com's `handle/slug`, these URLs are **not composable**: each
+	 * schedule gets an opaque server-generated ID
+	 * (`https://calendar.google.com/calendar/appointments/schedules/<id>`), so
+	 * there is nothing to build it from and every option has to carry its own.
+	 * Copy it out of Google Calendar — hover the booking page → *Options →
+	 * Sharing options → Website embed → Inline booking page* and take the
+	 * iframe's `src` (see docs/studio-booking-setup.md).
+	 *
+	 * Paste the **long** calendar.google.com form, not the
+	 * `calendar.app.google/<code>` short link: the short link redirects to the
+	 * same page but is served with `X-Frame-Options: SAMEORIGIN`, so browsers
+	 * refuse to iframe it.
+	 *
+	 * Empty string = this schedule hasn't been created yet, which keeps
+	 * `bookingIsLive` false and leaves the page on the mailto fallback.
+	 */
+	googleScheduleUrl: string;
 	/** Prefilled subject for the email fallback while booking is unconfigured. */
 	emailSubject: string;
 }
@@ -106,30 +127,42 @@ export const studioInfo = {
  * Calendar booking.
  *
  * This site is statically generated (adapter-static), so there is no server to
- * hold Google API credentials — booking runs through Cal.com, which syncs to
- * the Google Calendars behind the studio account. Setup steps are in
- * docs/studio-booking-setup.md.
+ * hold Google API credentials and no way to write to a calendar from our own
+ * code. Booking therefore runs through a **hosted booking page** that we either
+ * link to or iframe. Setup steps are in docs/studio-booking-setup.md.
  *
- * The account is cal.com/fatuncstudios, owned by the Google Workspace account
- * nate@fatuncstudios.com, with two event types whose slugs match
- * `BookingOption.eventSlug` below and which write to the Rehearsal and
- * Production Google Calendars. Blanking `calHandle` drops the page back to a
- * prefilled mailto, which is the safe fallback if the account ever goes away.
+ * Two providers are supported, and both stay wired up on purpose:
+ *
+ * - `'google'` — Google Calendar **appointment schedules** on the Workspace
+ *   account nate@fatuncstudios.com. This is the primary path now that the
+ *   studio has Workspace on fatuncstudios.com: bookings land directly on the
+ *   studio calendars with no third party in the middle.
+ * - `'cal'` — Cal.com (cal.com/fatuncstudios), the **fallback**. Google caps
+ *   personal accounts *and* Workspace **Business Starter** at a single booking
+ *   page, and we need two independently bookable things (rehearsal and
+ *   production). If the subscription turns out to be Starter rather than
+ *   Business Standard, flip `provider` back to `'cal'` and everything below
+ *   keeps working — which is why none of the Cal.com wiring has been deleted.
+ *
+ * Either way, an unconfigured provider drops the page back to a prefilled
+ * mailto, which is the safe fallback if a booking account ever goes away.
  */
 export const booking = {
 	/** 'cal' = Cal.com, 'google' = Google Calendar appointment schedules, 'none' = off. */
-	provider: 'cal' as 'google' | 'cal' | 'none',
+	provider: 'google' as 'google' | 'cal' | 'none',
 
 	/**
 	 * Cal.com username — the <handle> in https://cal.com/<handle>/<event>.
-	 * Empty string = not claimed yet, so the page uses the email fallback.
+	 * Only read when `provider` is `'cal'`. Kept populated so switching back is
+	 * a one-word change; empty string = not claimed, so the page would use the
+	 * email fallback.
 	 */
 	calHandle: 'fatuncstudios',
 
 	/** The Google account that owns the studio calendars and gets the booking mail. */
 	calendarEmail: 'nate@fatuncstudios.com',
 
-	/** Shown above the booking cards until `calHandle` is filled in. */
+	/** Shown above the booking cards until the active provider is configured. */
 	pendingMessage:
 		'Online booking is being wired up. Until then, email and we will get you on the calendar.',
 
@@ -145,6 +178,7 @@ export const booking = {
 				'Bring sticks, cables, and your own guitars if you want them'
 			],
 			eventSlug: 'rehearsal',
+			googleScheduleUrl: '',
 			emailSubject: 'Rehearsal booking request'
 		},
 		{
@@ -158,30 +192,67 @@ export const booking = {
 				'Scheduled separately from rehearsal blocks'
 			],
 			eventSlug: 'production',
+			googleScheduleUrl: '',
 			emailSubject: 'Production time booking request'
 		}
 	] as BookingOption[]
 };
 
-/** True once there is a Cal.com handle to build booking links from. */
-export const bookingIsLive = booking.provider === 'cal' && booking.calHandle !== '';
+/**
+ * True once the active provider has everything it needs to build booking links.
+ *
+ * Google appointment-schedule URLs are opaque per-schedule IDs that can only be
+ * copied out of the Calendar UI, so this gates on **every** option having one:
+ * a half-filled config would otherwise iframe an empty page on one card. The
+ * Cal.com branch gates on `calHandle` the same way, since its URLs are built
+ * from a handle plus a slug.
+ */
+export const bookingIsLive =
+	booking.provider === 'google'
+		? booking.options.every((option) => option.googleScheduleUrl !== '')
+		: booking.provider === 'cal' && booking.calHandle !== '';
 
-/** Public Cal.com booking page for a session type, or '' if booking isn't live. */
+/**
+ * Public booking page for a session type, or '' if booking isn't live.
+ *
+ * Google URLs are taken verbatim from the option, because there is nothing to
+ * compose them from. Cal.com URLs are built from the handle plus the slug.
+ */
 export function bookingUrlFor(option: BookingOption): string {
-	return bookingIsLive ? `https://cal.com/${booking.calHandle}/${option.eventSlug}` : '';
+	if (!bookingIsLive) return '';
+	return booking.provider === 'google'
+		? option.googleScheduleUrl
+		: `https://cal.com/${booking.calHandle}/${option.eventSlug}`;
 }
 
 /**
- * Same page in Cal.com's embed mode, themed to match the studio.
+ * Same page in the provider's embed mode, themed to match the studio where the
+ * provider allows it.
  *
- * Cal.com enters embed mode from the `/embed` path segment plus an `embed=`
+ * **Google**: the embed src is the *same* schedule URL plus `gv=true` — that is
+ * what the Calendar UI's own *Website embed → Inline booking page* snippet
+ * emits. Verified against a real schedule page: both forms return 200 with
+ * byte-identical server HTML (`gv` is consumed client-side), and neither sends
+ * `X-Frame-Options` or a CSP `frame-ancestors`, so a plain iframe is allowed.
+ * The `calendar.app.google/<code>` short link is **not** interchangeable here:
+ * it 302s to the long URL but serves `X-Frame-Options: SAMEORIGIN`, so a
+ * browser refuses to frame it. Always paste the long
+ * `calendar.google.com/calendar/appointments/schedules/<id>` form. Google
+ * exposes no theme parameter, so the embed renders in Google's own light UI.
+ *
+ * **Cal.com**: embed mode comes from the `/embed` path segment plus an `embed=`
  * query param holding the embed namespace (empty for a single embed) — that is
  * what Cal.com's own embed.js builds. `?embed=true` on the normal booking URL
- * does *not* work: the page still renders with full site chrome. Cal.com sends
- * no X-Frame-Options or CSP frame-ancestors on these pages, so a plain iframe
- * is fine and we don't need their embed script.
+ * does *not* work: the page still renders with full site chrome. Cal.com also
+ * sends no X-Frame-Options or CSP frame-ancestors, so we don't need their
+ * embed script.
  */
 export function bookingEmbedUrlFor(option: BookingOption): string {
 	const url = bookingUrlFor(option);
-	return url ? `${url}/embed?embed=&theme=dark` : '';
+	if (!url) return '';
+	if (booking.provider === 'google') {
+		if (/[?&]gv=/.test(url)) return url;
+		return `${url}${url.includes('?') ? '&' : '?'}gv=true`;
+	}
+	return `${url}/embed?embed=&theme=dark`;
 }
