@@ -178,7 +178,8 @@ export const booking = {
 				'Bring sticks, cables, and your own guitars if you want them'
 			],
 			eventSlug: 'rehearsal',
-			googleScheduleUrl: '',
+			googleScheduleUrl:
+				'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1-M8q0rCmA2_88s3CRHY0rUzLdYQpHa_W0Tlhle6q2awqTNFwXzQowrDm2ledwcVvuBlFlwHYL',
 			emailSubject: 'Rehearsal booking request'
 		},
 		{
@@ -192,7 +193,8 @@ export const booking = {
 				'Scheduled separately from rehearsal blocks'
 			],
 			eventSlug: 'production',
-			googleScheduleUrl: '',
+			googleScheduleUrl:
+				'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3u6GgqE0VPXtJsXsZ2CfAhH4d0m-TuLbsBVryvXe4C054x1HzGD3qY8TcYhqcwteiNsb7eyyW4',
 			emailSubject: 'Production time booking request'
 		}
 	] as BookingOption[]
