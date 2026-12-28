@@ -51,12 +51,12 @@ export const studioInfo = {
 	name: 'Fat Unc Studios',
 	tagline: 'Making Art for the Rest of Us',
 	description:
-		'A DIY recording and rehearsal space for people building their own scene. Bring the songs, we bring the backline.',
+		'A recording and rehearsal space with built in backline, drummer if needed, and plug in play style recording. Need a demo made with a compentent drummer, or perhaps you have everything and need to space to create your masterpeice to the finished product. I can help you with that and everything in between!',
 
 	mission: {
 		title: 'Our Mission',
 		statement:
-			"Fat Unc Studios is a DIY recording and rehearsal space for people who stopped waiting to be discovered. No label, no gatekeepers, no audition. The gear stays set up, the door stays open, and you pay what you can — because the only thing that should decide whether a record gets made is whether somebody wants to make it. If the scene you want doesn't exist yet, this is where you start building it."
+			"Fat Unc Studios is an authentic DIY recording and rehearsal space for people who want to create releasable demos, or finish their masterpeice and just need the space and backline. No pressure, no gatekeeping, just creating. The gear stays set up, the door stays open, and you pay what you can — because the only thing that should decide whether a record gets made is whether somebody wants to make it. If the scene you want doesn't exist yet, this is where you start building it."
 	},
 
 	rates: [
@@ -68,7 +68,7 @@ export const studioInfo = {
 		},
 		{
 			type: 'Recording & Production',
-			price: 'Pay What You Can',
+			price: '$40/hr (suggested)',
 			description:
 				'Studio time with me behind the board. Tracking, overdubs, rough mixes — demos to finished songs.'
 		}
@@ -84,12 +84,12 @@ export const studioInfo = {
 				'Mapex Armory (22" kick, various toms)',
 				'Meinl Dual Classic cymbals(14" hi-hats, 12"/16" crash, 20" ride, 18" China)',
 				'Ludwig Universal Snare',
-				"Drum mics - all of 'em"
+				"Drum mics - all of 'em",
 			]
 		},
 		{
 			category: 'Microphones',
-			items: ['Dynamic mics', 'Condenser mics', 'Ribbon mics', 'Various specialty mics']
+			items: ['AT4040 Cardiod Condenser (x2)', 'Shure SM57 (x4)', 'Audix D6', 'Shure SM58' , 'Shure Beta 52', 'RODE M5 (x2)', 'Yamaha EAD10']
 		},
 		{
 			category: 'Strings and Amps',
@@ -102,8 +102,8 @@ export const studioInfo = {
 			]
 		},
 		{
-			category: 'Sound System',
-			items: ['PA system', 'Monitors', 'Cables and accessories']
+			category: 'Sound System/Recording',
+			items: ['Mackie 10Channel Mixer', 'Mackie 1400watt Speakers (x2)', 'Cables and accessories']
 		}
 	] as Equipment[],
 
