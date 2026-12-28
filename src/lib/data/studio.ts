@@ -56,7 +56,7 @@ export const studioInfo = {
 	mission: {
 		title: 'Our Mission',
 		statement:
-			"Fat Unc Studios is an authentic DIY recording and rehearsal space for people who want to create releasable demos, or finish their masterpeice and just need the space and backline. No pressure, no gatekeeping, just creating. The gear stays set up, the door stays open, and you pay what you can — because the only thing that should decide whether a record gets made is whether somebody wants to make it. If the scene you want doesn't exist yet, this is where you start building it."
+			"Fat Unc Studios is an authentic DIY recording and rehearsal space for people who want to create for the sake of creating! Build anyting from releasable demos, to jams to play for your mom, or finish that masterpeice you've been working hard on for uncountable years. No pressure, no gatekeeping, just creating. The gear stays set up, the door stays open, and you pay what you can — because the only thing that should decide whether a record gets made is whether somebody wants to make it. If the scene you want doesn't exist yet, this is where you start building it."
 	},
 
 	rates: [
