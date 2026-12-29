@@ -147,7 +147,7 @@ export const studioInfo = {
 		 *
 		 * Each one ships twice — a `-thumb` copy for the grid and the full-size
 		 * file for the lightbox — so opening the page costs ~400KB of thumbnails
-		 * instead of ~2MB of full frames.
+		 * instead of ~1.3MB of full frames.
 		 */
 		images: [
 			{
@@ -179,24 +179,10 @@ export const studioInfo = {
 				orientation: 'portrait'
 			},
 			{
-				src: '/photos/kick-and-hats.webp',
-				thumb: '/photos/kick-and-hats-thumb.webp',
-				alt: 'Kick drum, snare, and hi-hats set up on a patterned rug.',
-				caption: 'Kick, snare, hats',
-				orientation: 'portrait'
-			},
-			{
 				src: '/photos/toms-overhead.webp',
 				thumb: '/photos/toms-overhead-thumb.webp',
 				alt: 'Overhead view of toms and cymbals with a pair of sticks resting on a drum head.',
 				caption: 'Sticks down, between takes',
-				orientation: 'portrait'
-			},
-			{
-				src: '/photos/cymbals-overhead.webp',
-				thumb: '/photos/cymbals-overhead-thumb.webp',
-				alt: 'Overhead view of a ride cymbal, toms, and the drum throne.',
-				caption: 'Meinl Dual Classics',
 				orientation: 'portrait'
 			},
 			{
