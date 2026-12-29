@@ -9,6 +9,28 @@ export interface Equipment {
 	items: string[];
 }
 
+export interface GalleryImage {
+	/** Full-size file under static/photos, shown in the lightbox. */
+	src: string;
+	/** Smaller copy of the same shot, used for the grid so the page loads light. */
+	thumb: string;
+	alt: string;
+	/** Short line shown under the photo in the lightbox. */
+	caption: string;
+	/**
+	 * Drives the grid layout: the landscape shots get a wider cell so the room
+	 * reads as a room, instead of every photo being cropped to the same square.
+	 */
+	orientation: 'landscape' | 'portrait';
+}
+
+export interface SocialLink {
+	label: string;
+	/** Shown instead of the bare URL, e.g. an @handle. */
+	handle: string;
+	url: string;
+}
+
 export interface BookingOption {
 	/** Anchor id / key for this booking type. */
 	id: string;
@@ -51,12 +73,12 @@ export const studioInfo = {
 	name: 'Fat Unc Studios',
 	tagline: 'Making Art for the Rest of Us',
 	description:
-		'A recording and rehearsal space with built in backline, drummer if needed, and plug in play style recording. Need a demo made with a compentent drummer, or perhaps you have everything and need to space to create your masterpeice to the finished product. I can help you with that and everything in between!',
+		'A recording and rehearsal space with built in backline, drummer if needed, and plug in play style recording. Need a demo made with a competent drummer, or perhaps you have everything and need the space to create your masterpiece to the finished product. I can help you with that and everything in between!',
 
 	mission: {
 		title: 'Our Mission',
 		statement:
-			"Fat Unc Studios is an authentic DIY recording and rehearsal space for people who want to create for the sake of creating! Build anyting from releasable demos, to jams to play for your mom, or finish that masterpeice you've been working hard on for uncountable years. No pressure, no gatekeeping, just creating. The gear stays set up, the door stays open, and you pay what you can — because the only thing that should decide whether a record gets made is whether somebody wants to make it. If the scene you want doesn't exist yet, this is where you start building it."
+			"Fat Unc Studios is an authentic DIY recording and rehearsal space for people who want to create for the sake of creating! Build anything from releasable demos, to jams to play for your mom, or finish that masterpiece you've been working hard on for uncountable years. No pressure, no gatekeeping, just creating. The gear stays set up, the door stays open, and you pay what you can — because the only thing that should decide whether a record gets made is whether somebody wants to make it. If the scene you want doesn't exist yet, this is where you start building it."
 	},
 
 	rates: [
@@ -84,12 +106,20 @@ export const studioInfo = {
 				'Mapex Armory (22" kick, various toms)',
 				'Meinl Dual Classic cymbals(14" hi-hats, 12"/16" crash, 20" ride, 18" China)',
 				'Ludwig Universal Snare',
-				"Drum mics - all of 'em",
+				"Drum mics - all of 'em"
 			]
 		},
 		{
 			category: 'Microphones',
-			items: ['AT4040 Cardiod Condenser (x2)', 'Shure SM57 (x4)', 'Audix D6', 'Shure SM58' , 'Shure Beta 52', 'RODE M5 (x2)', 'Yamaha EAD10']
+			items: [
+				'AT4040 Cardioid Condenser (x2)',
+				'Shure SM57 (x4)',
+				'Audix D6',
+				'Shure SM58',
+				'Shure Beta 52',
+				'RODE M5 (x2)',
+				'Yamaha EAD10'
+			]
 		},
 		{
 			category: 'Strings and Amps',
@@ -98,7 +128,7 @@ export const studioInfo = {
 				'Line6 HX Stomp',
 				'Epiphone Les Paul Special II',
 				'Epiphone SG Special VE',
-				'Ibanex Talman Bass'
+				'Ibanez Talman Bass'
 			]
 		},
 		{
@@ -109,17 +139,92 @@ export const studioInfo = {
 
 	gallery: {
 		title: 'The Space',
-		// Placeholder for images - user will add later
-		images: []
+		/**
+		 * Photos of the room, served straight out of `static/photos` rather than
+		 * imported: the site is statically generated, these never change per
+		 * build, and keeping them out of the bundle means adding a shot is a file
+		 * drop plus an entry here.
+		 *
+		 * Each one ships twice — a `-thumb` copy for the grid and the full-size
+		 * file for the lightbox — so opening the page costs ~400KB of thumbnails
+		 * instead of ~2MB of full frames.
+		 */
+		images: [
+			{
+				src: '/photos/live-room.webp',
+				thumb: '/photos/live-room-thumb.webp',
+				alt: 'The live room: drum kit, guitars on stands, and mic stands against foam-treated walls.',
+				caption: 'The live room — backline stays set up',
+				orientation: 'landscape'
+			},
+			{
+				src: '/photos/behind-the-kit.webp',
+				thumb: '/photos/behind-the-kit-thumb.webp',
+				alt: 'View from the drum throne across the kit toward the monitor and control desk.',
+				caption: 'What you see from the throne',
+				orientation: 'portrait'
+			},
+			{
+				src: '/photos/control-desk.webp',
+				thumb: '/photos/control-desk-thumb.webp',
+				alt: 'Control desk with monitor, laptop, and interface, under saint posters on the wall.',
+				caption: 'The desk, and the patron saints',
+				orientation: 'portrait'
+			},
+			{
+				src: '/photos/mapex-kit.webp',
+				thumb: '/photos/mapex-kit-thumb.webp',
+				alt: 'Close view of the Mapex Armory kit — rack tom, kick, and cymbals.',
+				caption: 'Mapex Armory, miked and ready',
+				orientation: 'portrait'
+			},
+			{
+				src: '/photos/kick-and-hats.webp',
+				thumb: '/photos/kick-and-hats-thumb.webp',
+				alt: 'Kick drum, snare, and hi-hats set up on a patterned rug.',
+				caption: 'Kick, snare, hats',
+				orientation: 'portrait'
+			},
+			{
+				src: '/photos/toms-overhead.webp',
+				thumb: '/photos/toms-overhead-thumb.webp',
+				alt: 'Overhead view of toms and cymbals with a pair of sticks resting on a drum head.',
+				caption: 'Sticks down, between takes',
+				orientation: 'portrait'
+			},
+			{
+				src: '/photos/cymbals-overhead.webp',
+				thumb: '/photos/cymbals-overhead-thumb.webp',
+				alt: 'Overhead view of a ride cymbal, toms, and the drum throne.',
+				caption: 'Meinl Dual Classics',
+				orientation: 'portrait'
+			},
+			{
+				src: '/photos/pa-and-cables.webp',
+				thumb: '/photos/pa-and-cables-thumb.webp',
+				alt: 'Mackie PA speaker and coiled cables hanging on the foam-treated wall by the door.',
+				caption: 'PA and cables, by the door',
+				orientation: 'portrait'
+			}
+		] as GalleryImage[]
 	},
 
 	contact: {
 		title: 'Book a Session',
 		email: 'nate@fatuncstudios.com',
-		phone: '[Your phone number]',
-		location: '[Your location]',
-		// Placeholder for social links - user will add later
-		socials: []
+		phone: '253-376-9293',
+		/**
+		 * Empty until there's an address to publish — the contact block skips any
+		 * field left blank rather than printing a placeholder on the live site.
+		 */
+		location: '',
+		socials: [
+			{
+				label: 'Instagram',
+				handle: '@fatuncstudios',
+				url: 'https://www.instagram.com/fatuncstudios/'
+			}
+		] as SocialLink[]
 	}
 };
 
