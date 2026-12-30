@@ -12,3 +12,6 @@ bun.lockb
 # so changes can still be diffed against it.
 /.github/
 /docs/
+
+# Print collateral — generated assets and a base64 font blob.
+/print/

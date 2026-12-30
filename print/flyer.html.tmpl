@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Fat Unc Studios — flyer</title>
+		<style>
+			/* __FONTS__ is replaced by build-flyer.sh with the base64 @font-face
+			   rules, so the flyer renders identically with no network. */
+			__FONTS__
+
+			@page {
+				size: 8.5in 11in;
+				margin: 0;
+			}
+
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				/* Without this Chrome drops every filled background when printing. */
+				-webkit-print-color-adjust: exact;
+				print-color-adjust: exact;
+			}
+
+			:root {
+				--red: #ff0040;
+				--black: #0a0a0a;
+				--yellow: #ffed00;
+				--white: #ffffff;
+				--display: 'Bebas Neue', 'Arial Black', sans-serif;
+				--condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+				--body: 'Rubik', sans-serif;
+			}
+
+			body {
+				width: 8.5in;
+				height: 11in;
+				background: var(--black);
+				color: var(--white);
+				font-family: var(--body);
+				overflow: hidden;
+			}
+
+			.sheet {
+				width: 100%;
+				height: 100%;
+				padding: 0.42in 0.5in 0;
+				display: flex;
+				flex-direction: column;
+			}
+
+			/* ---- masthead ---------------------------------------------------- */
+
+			.masthead {
+				display: flex;
+				align-items: flex-start;
+				justify-content: space-between;
+			}
+
+			.logo {
+				display: flex;
+				flex-direction: column;
+				line-height: 0.78;
+			}
+
+			.logo-fat {
+				font-family: var(--display);
+				font-size: 92pt;
+				letter-spacing: 0.01em;
+				text-shadow: 5px 5px 0 var(--red);
+			}
+
+			.logo-studios {
+				font-family: var(--display);
+				font-size: 56pt;
+				color: var(--yellow);
+				letter-spacing: 0.145em;
+				padding-left: 0.03in;
+			}
+
+			.badge {
+				font-family: var(--condensed);
+				font-weight: 700;
+				font-size: 13pt;
+				letter-spacing: 0.18em;
+				color: var(--yellow);
+				border: 3px solid var(--red);
+				padding: 0.07in 0.14in 0.04in;
+				margin-top: 0.12in;
+				transform: rotate(2.5deg);
+				white-space: nowrap;
+			}
+
+			.tagline {
+				font-family: var(--condensed);
+				font-weight: 700;
+				font-size: 20pt;
+				letter-spacing: 0.1em;
+				color: var(--red);
+				text-transform: uppercase;
+				margin-top: 0.16in;
+			}
+
+			.rule {
+				height: 7px;
+				background: var(--red);
+				margin: 0.2in 0 0.26in;
+			}
+
+			/* ---- hook -------------------------------------------------------- */
+
+			.hook {
+				font-family: var(--display);
+				font-size: 38pt;
+				line-height: 0.92;
+				letter-spacing: 0.005em;
+			}
+
+			.hook em {
+				font-style: normal;
+				color: var(--yellow);
+			}
+
+			.subhook {
+				font-family: var(--condensed);
+				font-weight: 600;
+				font-size: 15.5pt;
+				line-height: 1.26;
+				color: #cfcfcf;
+				margin-top: 0.13in;
+				max-width: 5.45in;
+			}
+
+			/* ---- QR ---------------------------------------------------------- */
+
+			.qr-row {
+				display: flex;
+				align-items: center;
+				gap: 0.32in;
+				margin-top: 0.34in;
+			}
+
+			.qr-panel {
+				background: var(--white);
+				padding: 0.17in 0.17in 0.03in;
+				flex: none;
+				transform: rotate(-1.4deg);
+			}
+
+			.qr-panel img {
+				display: block;
+				width: 3.1in;
+				height: auto;
+			}
+
+			.qr-aside {
+				flex: 1;
+			}
+
+			.scan {
+				font-family: var(--display);
+				font-size: 32pt;
+				line-height: 0.9;
+				color: var(--yellow);
+			}
+
+			.scan span {
+				color: var(--white);
+			}
+
+			.scan-note {
+				font-family: var(--condensed);
+				font-weight: 600;
+				font-size: 14pt;
+				line-height: 1.3;
+				color: #cfcfcf;
+				margin-top: 0.1in;
+			}
+
+			.offer {
+				margin-top: 0.22in;
+				border-left: 5px solid var(--red);
+				padding-left: 0.14in;
+			}
+
+			.offer dt {
+				font-family: var(--condensed);
+				font-weight: 900;
+				font-size: 15pt;
+				letter-spacing: 0.07em;
+				text-transform: uppercase;
+			}
+
+			.offer dd {
+				font-family: var(--condensed);
+				font-weight: 600;
+				font-size: 13pt;
+				line-height: 1.22;
+				color: #b9b9b9;
+				margin-bottom: 0.13in;
+			}
+
+			.offer dd:last-child {
+				margin-bottom: 0;
+			}
+
+			.offer b {
+				color: var(--yellow);
+				font-weight: 900;
+			}
+
+			/* ---- footer ------------------------------------------------------ */
+
+			.gear {
+				font-family: var(--condensed);
+				font-weight: 600;
+				font-size: 12.5pt;
+				letter-spacing: 0.04em;
+				color: #8d8d8d;
+				text-transform: uppercase;
+				margin-top: auto;
+				padding-top: 0.26in;
+				padding-bottom: 0.2in;
+			}
+
+			.gear b {
+				color: var(--white);
+				font-weight: 900;
+			}
+
+			.footer {
+				margin: 0 -0.5in;
+				background: var(--red);
+				padding: 0.15in 0.5in 0.17in;
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 0.2in;
+			}
+
+			.site {
+				font-family: var(--display);
+				font-size: 27pt;
+				letter-spacing: 0.02em;
+			}
+
+			.reach {
+				font-family: var(--condensed);
+				font-weight: 700;
+				font-size: 12.5pt;
+				letter-spacing: 0.06em;
+				line-height: 1.3;
+				text-align: right;
+				text-transform: uppercase;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="sheet">
+			<div class="masthead">
+				<div class="logo">
+					<span class="logo-fat">FAT UNC</span>
+					<span class="logo-studios">STUDIOS</span>
+				</div>
+				<div class="badge">EST. 2026</div>
+			</div>
+
+			<div class="tagline">Making art for the rest of us</div>
+
+			<div class="rule"></div>
+
+			<div class="hook">Nobody is coming<br />to discover you. <em>So quit waiting.</em></div>
+			<div class="subhook">
+				A DIY recording and rehearsal room. The gear stays set up, the door stays open, and you
+				pay what you can.
+			</div>
+
+			<div class="qr-row">
+				<div class="qr-panel"><img src="__QR__" alt="QR code to fatuncstudios.com" /></div>
+				<div class="qr-aside">
+					<div class="scan">Scan it.<br /><span>Hear the room.</span></div>
+					<div class="scan-note">Rates, gear list, photos, tracks cut here — and the booking calendar.</div>
+
+					<dl class="offer">
+						<dt>Rehearsal</dt>
+						<dd><b>Pay what you can.</b> Your band, our backline. Bring sticks and songs.</dd>
+						<dt>Recording &amp; Production</dt>
+						<dd><b>$40/hr suggested.</b> Tracking, overdubs, mixes. Drummer on site if you need one.</dd>
+					</dl>
+				</div>
+			</div>
+
+			<div class="gear">
+				<b>Mapex Armory</b> kit &middot; <b>Meinl</b> cymbals &middot; <b>AT4040s</b>, <b>SM57s</b>,
+				<b>D6</b>, <b>Beta 52</b> &middot; <b>Marshall</b> + <b>Line 6 HX Stomp</b> &middot;
+				<b>Mackie</b> desk &amp; 1400W PA
+			</div>
+
+			<div class="footer">
+				<div class="site">fatuncstudios.com</div>
+				<div class="reach">
+					253-376-9293 &nbsp;&middot;&nbsp; nate@fatuncstudios.com<br />Instagram
+					&nbsp;@fatuncstudios
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
