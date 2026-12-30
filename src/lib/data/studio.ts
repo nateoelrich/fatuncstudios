@@ -24,6 +24,18 @@ export interface GalleryImage {
 	orientation: 'landscape' | 'portrait';
 }
 
+export interface SampleTrack {
+	/** File under static/samples, served straight from the static dir. */
+	src: string;
+	title: string;
+	/** Short line on what the track is or what was being tried. */
+	blurb: string;
+	/** mm:ss, hardcoded so the list reads right before any audio is fetched. */
+	duration: string;
+	/** MIME type for the <source> element. */
+	type: string;
+}
+
 export interface SocialLink {
 	label: string;
 	/** Shown instead of the bare URL, e.g. an @handle. */
@@ -193,6 +205,43 @@ export const studioInfo = {
 				orientation: 'portrait'
 			}
 		] as GalleryImage[]
+	},
+
+	samples: {
+		title: 'Samples',
+		/**
+		 * Tracks cut in the room, served out of `static/samples` for the same
+		 * reason the photos are: static build, no per-build changes, and adding
+		 * one is a file drop plus an entry here.
+		 *
+		 * AAC in an MP4 container (.m4a) straight off the recorder — every
+		 * current browser decodes it, so there is no second encode to keep in
+		 * sync. Nothing is preloaded beyond metadata; the files are 4–8MB each
+		 * and only the track somebody actually presses play on gets fetched.
+		 */
+		tracks: [
+			{
+				src: '/samples/the-hard-stuff.m4a',
+				title: 'The Hard Stuff',
+				blurb: 'Metal type mix feature me on all the things',
+				duration: '2:20',
+				type: 'audio/mp4'
+			},
+			{
+				src: '/samples/fall-ert-bur.m4a',
+				title: 'Fall Ert Bur',
+				blurb: 'Cover of a famous pop punk song',
+				duration: '3:52',
+				type: 'audio/mp4'
+			},
+			{
+				src: '/samples/witches-drum-sample.m4a',
+				title: 'Witches',
+				blurb: 'A sample of an original song by Nick Kurtz (drum heavy mix)',
+				duration: '1:50',
+				type: 'audio/mp4'
+			}
+		] as SampleTrack[]
 	},
 
 	contact: {

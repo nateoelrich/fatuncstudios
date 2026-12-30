@@ -20,6 +20,7 @@
 		{ label: 'STUDIO', href: '/' },
 		{ label: 'RATES', href: '/#rates' },
 		{ label: 'GEAR', href: '/#gear' },
+		{ label: 'LISTEN', href: '/#samples' },
 		{ label: 'BOOK', href: '/#book' },
 		{ label: 'PORTFOLIO', href: 'https://www.nateoelrich.com/' }
 	];

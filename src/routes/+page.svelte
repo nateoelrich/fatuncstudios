@@ -2,6 +2,7 @@
 	import { studioInfo, booking, bookingIsLive, bookingEmbedUrlFor } from '$lib/data/studio';
 	import SEO from '$lib/components/SEO.svelte';
 	import ContactMe from '$lib/components/ContactMe.svelte';
+	import SamplePlayer from '$lib/components/SamplePlayer.svelte';
 
 	// Which booking type's embedded calendar is open. Only one at a time so the
 	// iframe doesn't double the page height on mobile.
@@ -145,6 +146,18 @@
 					</button>
 				{/each}
 			</div>
+		</div>
+	</section>
+
+	<!-- Samples Section -->
+	<section id="samples" class="samples-section">
+		<div class="container">
+			<h2 class="section-title">LISTEN</h2>
+			<p class="samples-intro">
+				Tracks cut in this room. Rough mixes, honest takes — this is what walking out of a session
+				here sounds like.
+			</p>
+			<SamplePlayer tracks={studioInfo.samples.tracks} />
 		</div>
 	</section>
 
@@ -859,6 +872,22 @@
 		color: var(--studio-white);
 		border-top: 3px solid var(--studio-red);
 		padding-top: 1.5rem;
+	}
+
+	/* Samples Section */
+	.samples-section {
+		background: var(--studio-black);
+		border-top: 4px solid var(--studio-yellow);
+	}
+
+	.samples-intro {
+		max-width: 760px;
+		margin: -1.5rem auto 3rem;
+		font-family: var(--font-condensed);
+		font-size: clamp(1rem, 2vw, 1.3rem);
+		line-height: 1.7;
+		text-align: center;
+		color: var(--studio-white);
 	}
 
 	/* Booking Section */
