@@ -1,39 +1,48 @@
 #!/usr/bin/env bash
 #
-# Builds print/fat-unc-studios-flyer.pdf from flyer.html.tmpl.
+# Builds both flyer PDFs from flyer.html.tmpl.
 #
-# The template carries two placeholders so the repo doesn't have to store a
-# multi-megabyte base64 blob: __FONTS__ (the Google Fonts faces the website
-# uses) and __QR__ (assets/fat-unc-qr.jpg). Both get inlined here, which is
-# what makes the generated HTML render the same with no network and no font
-# install — Chrome is only asked to lay out and print it.
+#   fat-unc-studios-flyer.pdf        black field, the website's own look
+#   fat-unc-studios-flyer-light.pdf  white paper, for long or low-ink runs
+#
+# Same template and same layout for both — theme-light.css is appended as an
+# override sheet for the light one, so a copy change only ever has to be made
+# once. The template carries three placeholders so the repo doesn't have to
+# store a multi-megabyte base64 blob in the file you actually edit:
+# __FONTS__ (the Google Fonts faces the website uses), __QR__
+# (assets/fat-unc-qr.jpg) and __THEME__.
 set -euo pipefail
 
 cd "$(dirname "$0")"
 
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-FONT_CSS="assets/fonts-inline.css"
-QR="assets/fat-unc-qr.jpg"
-OUT_HTML="build/flyer.html"
-OUT_PDF="fat-unc-studios-flyer.pdf"
 
 mkdir -p build
 
-python3 - "$FONT_CSS" "$QR" <<'PY'
-import base64, sys, pathlib
+build_variant() {
+	local theme_css="$1" out_pdf="$2" out_html="build/$3"
 
-fonts = pathlib.Path(sys.argv[1]).read_text()
-qr = base64.b64encode(pathlib.Path(sys.argv[2]).read_bytes()).decode()
+	python3 - "$theme_css" "$out_html" <<'PY'
+import base64, pathlib, sys
+
+theme_path, out_html = sys.argv[1], sys.argv[2]
+theme = pathlib.Path(theme_path).read_text() if theme_path else ''
+qr = base64.b64encode(pathlib.Path('assets/fat-unc-qr.jpg').read_bytes()).decode()
 
 html = pathlib.Path('flyer.html.tmpl').read_text()
-html = html.replace('__FONTS__', fonts)
+html = html.replace('__FONTS__', pathlib.Path('assets/fonts-inline.css').read_text())
 html = html.replace('__QR__', 'data:image/jpeg;base64,' + qr)
-pathlib.Path('build/flyer.html').write_text(html)
+html = html.replace('__THEME__', theme)
+pathlib.Path(out_html).write_text(html)
 PY
 
-# --headless=new honours print-color-adjust; the old headless silently dropped
-# filled backgrounds, which on a black flyer meant a blank page.
-"$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
-	--print-to-pdf="$OUT_PDF" "file://$PWD/$OUT_HTML" 2>/dev/null
+	# --headless=new honours print-color-adjust; the old headless silently
+	# dropped filled backgrounds, which on the dark sheet meant a blank page.
+	"$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
+		--print-to-pdf="$out_pdf" "file://$PWD/$out_html" 2>/dev/null
 
-echo "wrote $PWD/$OUT_PDF"
+	echo "wrote $PWD/$out_pdf"
+}
+
+build_variant "" fat-unc-studios-flyer.pdf flyer.html
+build_variant theme-light.css fat-unc-studios-flyer-light.pdf flyer-light.html

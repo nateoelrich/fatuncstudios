@@ -1,0 +1,92 @@
+/* Toner-saver sheet.
+ *
+ * The dark flyer spends most of its ink on two solid fills — the full-bleed
+ * black field and the red footer band — neither of which carries information.
+ * Both are dropped here; the red survives only as rules and highlights, which
+ * are cheap. The QR mark itself is left alone: it is the densest thing on the
+ * page and also the entire point of the page.
+ *
+ * Yellow is the one colour that cannot survive the flip (it is near-invisible
+ * on white), so everywhere the dark sheet pops with yellow, this one pops with
+ * red, and the tagline moves to black so the masthead isn't monochrome red.
+ */
+
+body {
+	background: #ffffff;
+	color: #0a0a0a;
+}
+
+.sheet {
+	padding-bottom: 0;
+}
+
+.logo-fat {
+	color: #0a0a0a;
+}
+
+.logo-studios {
+	color: var(--red);
+	/* The dark sheet gets separation from the black field behind it; on white
+	   the yellow-to-red swap alone leaves STUDIOS floating, so pull it in. */
+	text-shadow: none;
+}
+
+.badge {
+	color: var(--red);
+	border-color: #0a0a0a;
+}
+
+.tagline {
+	color: #0a0a0a;
+}
+
+.hook em {
+	color: var(--red);
+}
+
+.subhook,
+.scan-note,
+.offer dd {
+	color: #3f3f3f;
+}
+
+/* On white the panel is invisible anyway — drop the fill and the padding so
+   the mark sits directly on the paper, still kicked off square. */
+.qr-panel {
+	background: transparent;
+	padding: 0;
+}
+
+.scan {
+	color: var(--red);
+}
+
+.scan span {
+	color: #0a0a0a;
+}
+
+.offer b {
+	color: var(--red);
+}
+
+.gear {
+	color: #5e5e5e;
+}
+
+.gear b {
+	color: #0a0a0a;
+}
+
+/* The solid red band becomes a rule. Full-bleed horizontally via the inherited
+   negative margin, but the contact block now needs its own bottom margin since
+   there's no band holding it off the trim edge. */
+.footer {
+	background: transparent;
+	border-top: 7px solid var(--red);
+	padding: 0.17in 0.5in 0.42in;
+}
+
+.site,
+.reach {
+	color: #0a0a0a;
+}
